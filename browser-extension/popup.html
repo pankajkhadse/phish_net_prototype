@@ -1,0 +1,479 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 350px;
+            padding: 0;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            margin: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        .header .subtitle {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 20px;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 14px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .scan-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        .scan-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        .scan-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .auto-scan-btn {
+            background: #2196F3;
+            color: white;
+        }
+        .auto-scan-btn:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+        }
+        .auto-scan-btn.off {
+            background: #757575;
+        }
+        .auto-scan-btn.off:hover {
+            background: #616161;
+        }
+        .status-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+        .status-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            min-height: 40px;
+        }
+        .scanning { color: #2196F3; }
+        .safe { color: #4CAF50; }
+        .warning { color: #FF9800; }
+        .danger { color: #f44336; }
+        .results {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .result-item {
+            padding: 10px;
+            border-left: 4px solid #e0e0e0;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 4px;
+        }
+        .result-item.safe { border-left-color: #4CAF50; }
+        .result-item.warning { border-left-color: #FF9800; }
+        .result-item.danger { border-left-color: #f44336; }
+        .result-url {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+        .result-status {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #2196F3;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .hidden { display: none; }
+        .features {
+            font-size: 11px;
+            color: #666;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Phishing Protector</h1>
+            <div class="subtitle">AI-Powered Security</div>
+        </div>
+        
+        <div class="content">
+            <div class="button-group">
+                <button id="scanCurrentPage" class="scan-btn">
+                    🔍 Scan Current Page
+                </button>
+                <button id="toggleAutoScan" class="auto-scan-btn off">
+                    ⚡ Auto Scan: OFF
+                </button>
+            </div>
+            
+            <div class="status-section">
+                <div class="status-title">📊 Status</div>
+                <div id="statusContent" class="status-content">
+                    Ready to scan. Click a button above to start.
+                </div>
+                <div id="progressBar" class="progress-bar hidden">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="status-section">
+                <div class="status-title">📈 Recent Scans</div>
+                <div id="recentScans" class="results">
+                    <div class="result-item">
+                        <div class="result-url">No scans yet</div>
+                        <div class="result-status">Scan a page to see results</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <strong>ML Features Analyzed:</strong><br>
+                • URL Structure & Domain Analysis<br>
+                • Content Patterns & Security Checks<br>
+                • Real-time AI Processing
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 380px;
+            padding: 0;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            margin: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .header .subtitle {
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        .close-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .content {
+            padding: 20px;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 14px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .scan-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        .scan-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        .scan-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .auto-scan-btn {
+            background: #2196F3;
+            color: white;
+        }
+        .auto-scan-btn:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+        }
+        .auto-scan-btn.off {
+            background: #757575;
+        }
+        .auto-scan-btn.off:hover {
+            background: #616161;
+        }
+        .status-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 15px;
+        }
+        .status-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        .status-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            min-height: 40px;
+        }
+        .reasons-list {
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+        .reasons-list li {
+            margin-bottom: 5px;
+            font-size: 12px;
+            color: #555;
+        }
+        .scanning { color: #2196F3; }
+        .safe { color: #4CAF50; }
+        .warning { color: #FF9800; }
+        .danger { color: #f44336; }
+        .results {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .result-item {
+            padding: 10px;
+            border-left: 4px solid #e0e0e0;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 4px;
+        }
+        .result-item.safe { border-left-color: #4CAF50; }
+        .result-item.warning { border-left-color: #FF9800; }
+        .result-item.danger { border-left-color: #f44336; }
+        .result-url {
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+        .result-status {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #2196F3;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .hidden { display: none; }
+        .features {
+            font-size: 11px;
+            color: #666;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        .current-result {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: white;
+        }
+        .current-result.safe { border-color: #4CAF50; background: #e8f5e8; }
+        .current-result.danger { border-color: #f44336; background: #ffebee; }
+        .current-result.warning { border-color: #FF9800; background: #fff3e0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div>
+                    <h1>🛡️ Phishing Protector</h1>
+                    <div class="subtitle">AI-Powered Security</div>
+                </div>
+            </div>
+            <button class="close-btn" id="closeBtn" title="Close">❌</button>
+        </div>
+        
+        <div class="content">
+            <div class="button-group">
+                <button id="scanCurrentPage" class="scan-btn">
+                    🔍 Scan Current Page
+                </button>
+                <button id="toggleAutoScan" class="auto-scan-btn off">
+                    ⚡ Auto Scan: OFF
+                </button>
+            </div>
+            
+            <!-- Current Scan Result (Stays visible) -->
+            <div id="currentResult" class="hidden">
+                <div class="status-title">🎯 Current Scan Result</div>
+                <div id="currentResultContent" class="current-result">
+                    <!-- Result will be inserted here -->
+                </div>
+            </div>
+            
+            <div class="status-section">
+                <div class="status-title">📊 Status</div>
+                <div id="statusContent" class="status-content">
+                    Ready to scan. Click a button above to start.
+                </div>
+                <div id="progressBar" class="progress-bar hidden">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="status-section">
+                <div class="status-title">📈 Recent Scans</div>
+                <div id="recentScans" class="results">
+                    <div class="result-item">
+                        <div class="result-url">No scans yet</div>
+                        <div class="result-status">Scan a page to see results</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <strong>ML Features Analyzed:</strong><br>
+                • URL Structure & Domain Analysis<br>
+                • Content Patterns & Security Checks<br>
+                • Real-time AI Processing
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
